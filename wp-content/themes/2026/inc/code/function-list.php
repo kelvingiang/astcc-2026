@@ -42,7 +42,7 @@ function set_country($countryName)
 {
     $countries = get_guests_country();
     unset($countries['00']);
-    
+
     // Tìm mã code dựa theo tên
     $code = array_search($countryName, $countries);
     return $code !== false ? (string)$code : '';
@@ -51,6 +51,9 @@ function set_country($countryName)
 function download_list()
 {
     $arr = array(
+
+        array('file' => "33niengiam.pdf", 'name' => "第33屆亞洲台灣商會聯合總會年刊"),
+
         array('file' => "32niengiam.pdf", 'name' => "第32屆亞洲台灣商會聯合總會年刊"),
 
         array('file' => "31niengiam.pdf", 'name' => "第31屆亞洲台灣商會聯合總會年刊"),
