@@ -1,18 +1,30 @@
 ---
 name: react-performance-hooks
-description: Triggers when writing React functional components or Custom Hooks. Enforces strict memoization and prevents memory leaks.
+description: Triggers when writing React functional components or Custom Hooks. Enforces strict memoization, prevents unnecessary re-renders, and eliminates memory leaks.
 ---
 
 # ReactJS Performance Standards
 
-## Instructions
-1. **Memoization:** Hàm xử lý logic nặng BẮT BUỘC bọc trong `useMemo`. Các function pass xuống component con BẮT BUỘC dùng `useCallback`.
-2. **Cleanup:** Bất kỳ `useEffect` nào có event listener, timeout, interval, hoặc API call đều phải có cleanup function.
-3. **Tránh Prop Drilling:** Ưu tiên cấu trúc Component Composition hoặc Context API nếu pass prop quá 3 cấp.
-4. **Chuẩn Format:** 
-   `// [YYYY-MM-DD] - @author:  Kelvin- [Giải thích cơ chế chống re-render của hook/component]`
+## When to use this skill
+- Trigger when creating, refactoring, or optimizing React components, Custom Hooks, state management, or effect lifecycles.
+
+## CRITICAL PERFORMANCE CONSTRAINTS (STRICTLY ENFORCED)
+- **STRICT MEMOIZATION:**
+  - Heavy calculations or complex data transformations MUST be wrapped in `useMemo`.
+  - Any callback/handler passed as a prop to child components MUST be wrapped in `useCallback` to prevent breaking child memoization (`React.memo`).
+- **MANDATORY CLEANUP:** Every `useEffect` that establishes subscriptions, event listeners, intervals, timeouts, or abortable async requests (AbortController) MUST return a cleanup function to eliminate memory leaks.
+- **AVOID PROP DRILLING:** Never drill props deeper than 3 component layers. Enforce Component Composition (`children` pattern) or React Context API / state stores.
+- **STABLE DEPENDENCY ARRAYS:** Declare exhaustive dependencies for `useEffect`, `useMemo`, and `useCallback` without omitting references. Avoid inline object/array references inside dependency arrays.
+- **NO TERMINAL CALLS:** Extract the current system date directly from context; do NOT execute terminal/bash commands to fetch the date.
+
+## Output Requirements
+- Provide concise, production-ready React (JavaScript/TypeScript) code.
+- Omit basic introductory concepts and conversational fluff.
+- Prepend every component or custom hook with the mandatory header comment:
+  `// [YYYY-MM-DD] - @author: Kelvin - [Giải thích cơ chế chống re-render của hook/component]`
 
 ## Expected Output Example
+
 ```javascript
 // 2026-06-17 - @author: Kelvin - Custom hook debounce giá trị input, sử dụng useEffect cleanup để tránh memory leak và giảm request thừa
 import { useState, useEffect } from 'react';

@@ -31,6 +31,7 @@ require_once HELPER . '/style.php';
 require_once HELPER . '/define.php';
 require_once HELPER . '/function.php';
 require_once HELPER . '/require.php';
+require_once HELPER . '/disable-comment.php';
 
 /*=============================================================
  * 2. THEME SETUP & SUPPORT
@@ -38,8 +39,20 @@ require_once HELPER . '/require.php';
 
 // 2026-07-29: Khởi chạy Session qua hook 'init' (priority 1)
 // để tránh lỗi "headers already sent" trên PHP 8+
-add_action('init', function (): void {
-    if (!session_id()) {
+// add_action('init', function (): void {
+//     if (!session_id()) {
+//         session_start();
+//     }
+// }, 1);
+
+
+// 02-10-2026: Khởi chạy Session an toàn qua hook init, tránh lỗi headers sent
+add_action('init', static function (): void {
+    if (headers_sent()) {
+        return;
+    }
+
+    if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
 }, 1);

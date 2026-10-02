@@ -6,42 +6,28 @@ description: Triggers whenever the user asks to write, generate, or refactor SCS
 # Writing SCSS Styles Standards
 
 ## When to use this skill
-- Bất cứ khi nào tạo mới hoặc chỉnh sửa file `.scss` trong thư mục `style/` hoặc các component.
+- Trigger when creating, editing, or refactoring `.scss` files in the `style/` directory or within component folders.
+
+## CRITICAL CONSTRAINTS (STRICTLY ENFORCED)
+- **DO NOT RUN BUILD SCRIPTS:** Never execute terminal or CLI commands to compile SCSS to CSS (e.g., strictly forbid running `sass`, `npm run ...`, `yarn build`, `gulp`, `webpack`, or `npx`).
+- **DO NOT MODIFY CSS FILES:** Only create or edit the target `.scss` files. Never create, overwrite, or touch compiled `.css` or `.css.map` files.
+- Immediately stop and return the output once the `.scss` code is written/updated.
 
 ## Instructions
-1. **Lấy ngày tháng:** TRƯỚC KHI sinh code, Agent chạy lệnh hệ thống (ví dụ `date +%Y-%m-%d`) để lấy ngày hiện hành.
-2. **Comment chuẩn:** Ghi chú chức năng và ngày tháng ở ngay trên đoạn block SCSS theo format:
-   `// [YYYY-MM-DD]: [Mô tả chức năng block/module]`
-3. **Quy tắc BEM:** BẮT BUỘC dùng phương pháp BEM (`.block__element--modifier`) để cấu trúc class.
-4. **Giới hạn Nesting:** Tuyệt đối KHÔNG nest code SCSS quá 3 cấp. Selector quá sâu làm chậm quá trình parse CSSOM của trình duyệt.
-5. **Mobile-First & Variables:** Sử dụng variables cho màu sắc/font chữ và viết media queries theo hướng Mobile-first để tối ưu tốc độ load trên di động.
+1. **Header Comment & Date:**
+   - Always place the function description and the current date at the very top of each SCSS block:
+     `// [YYYY-MM-DD]: [Block/Module description]`
+   - *(Note: Use the current date provided in the environment/context; do not trigger bash commands just to get the date).*
 
-## Expected Output Format
-```scss
-// 2026-06-17: Styling cho component hiển thị danh sách bài viết (Archive)
-$text-color: #333;
-$hover-color: #0056b3;
+2. **SCSS Architecture:**
+   - **Configuration Split:** Maintain separate configuration files: `_define.scss` (variables, mixins) and `_responsive.scss` (responsive mixins).
+   - **Imports:** Always `@import` (or `@use`) both configuration files inside the component stylesheet.
+   - **Media Queries:** Nest `@include respond(breakpoint)` directly inside the relevant selector. Do not write detached media queries outside the selector blocks.
 
-.post-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+3. **Code Quality & Performance:**
+   - **BEM Naming:** Strictly follow the `.block__element--modifier` naming convention.
+   - **Max Nesting Depth:** Maximum 3 levels of nesting to avoid specificity issues and optimize browser CSSOM parsing.
+   - **Mobile-First:** Use SCSS variables for design tokens (colors, typography) and write media queries following a Mobile-first strategy.
 
-  &__item {
-    background: #fff;
-    padding: 15px;
-  }
-
-  &__title {
-    color: $text-color;
-    font-size: 1.25rem;
-
-    &:hover {
-      color: $hover-color;
-    }
-  }
-
-  &--highlight {
-    border-left: 4px solid $hover-color;
-  }
-}
+4. **Deliverable Scope:**
+   - Output only the requested SCSS code (or relevant template code if explicitly asked). Avoid generating boilerplate or unnecessary files.
